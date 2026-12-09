@@ -13,20 +13,6 @@
     --radius: 8px;
 }
 
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web Development Fundamentals: Tools, HTML5 Semantics, and CSS Layouts
-   Section     : 11. Hands-on Laboratory Exercise 4: Constructing a Multi-Page Semantic Website
-   File        : css/lab4-base.css
-   Description : A copy of the Laboratory Exercise 4 stylesheet. eportfolio-
-                 additions.css loads after it and adds the e-portfolio rules.
-   ======================================================================== */
-
-/* ==========================================================================
-   CCCS 101: CORE DESIGN SYSTEM & STYLESHEET
-   Author: Tiffany Lyn O. Pandes, MSc.
-   ========================================================================== */
-
 /* 1. Universal Box-Sizing & Margin Reset */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -70,7 +56,7 @@ body {
 }
 
 .nav-links a {
-    color: #475569;
+    color: #4f6075;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -120,12 +106,13 @@ body {
     flex-wrap: wrap;
     gap: 1.5rem;
     justify-content: space-between;
+    border-left: #1e293b;
 }
 
 .card {
     flex: 1 1 calc(33.333% - 1.5rem);
     background-color: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #818385;
     border-radius: 8px;
     padding: 1.75rem;
     display: flex;
@@ -213,23 +200,6 @@ body {
         flex: 1 1 100%;
     }
 }
-/* ========================================================================
-   CCCS 101: Introduction to Computing
-   Lesson      : Web E-Portfolio Development, Quality Assurance, and Project Defense
-   Section     : 6. Design Polish: CSS Custom Properties and Visual Consistency
-                 7. Accessibility Audit: Testing Against WCAG 2.2
-                 3. Curating Artifacts: Selection, Preparation, and the Artifact Card
-                 5. Domain Exploration Pages: Applied Fields, Emerging Technology, and Local Needs
-                 4. Writing Reflective Narratives
-                 6. Design Polish: CSS Custom Properties and Visual Consistency
-   File        : css/eportfolio-additions.css
-   Description : Every CSS block from the e-portfolio lesson, in section
-                 order (0, then 13 to 19). Load it after lab4-base.css. In
-                 your own site these rules go at the end of css/style.css.
-   ======================================================================== */
-
-/* 0. Design Tokens: name each color and size once, then reuse it with var() */
-
 
 /* Token example from the lesson: the logo color now comes from var(--color-primary) */
 .logo a {
@@ -355,8 +325,8 @@ thead th {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-left: 4px solid var(--color-primary);
-    border-radius: var(--radius);
-    padding: 1.5rem;
+    border-radius: 16px;
+    padding: 2rem;
     margin-bottom: 1.5rem;
 }
 
@@ -378,5 +348,123 @@ thead th {
 
     .card:hover {
         transform: none;
+    }
+}
+/*ABOUT*/
+#main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    color: #364a56;
+}
+
+/* Main heading */
+#main-content > h1 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    color: #263247;
+}
+
+/* Profile and introduction */
+.about-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+/* Profile image */
+.about-intro img {
+    width: 230px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+/* Introduction text */
+.about-description {
+    flex: 1;
+    padding-top: 0;
+}
+
+.about-description p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #555;
+    margin: 0;
+}
+
+/* About sections */
+.about-section {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.about-section h2 {
+    font-size: 25px;
+    color: #263247;
+    margin-bottom: 10px;
+}
+
+.about-section p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #555;
+    margin: 8px 0;
+}
+
+/* Quick details */
+.quick-details dl {
+    margin: 0;
+}
+
+.quick-details dt,
+.quick-details dd {
+    font-size: 16px;
+    color: #555;
+    margin: 8px 0;
+}
+
+/* Skills */
+.about-section ul {
+    padding-left: 20px;
+}
+
+.about-section li {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* Goals */
+.about-section.goals {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+
+    #main-content {
+        padding: 20px 15px;
+    }
+
+    .about-intro {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .about-intro img {
+        width: 180px;
+        height: 180px;
+    }
+
+    #main-content > h1 {
+        font-size: 30px;
+    }
+
+    .about-description p {
+        font-size: 15px;
     }
 }
