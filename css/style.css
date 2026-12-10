@@ -478,3 +478,62 @@ button {
   padding: 0.6rem 1.2rem;
   font: inherit;
 }
+body {
+    background: #e9ecf4;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #28333d;
+    margin: 20px;
+}
+main {
+    max-width: 900px;
+    margin: auto;
+}
+h1, h2, h3 {
+    color: #1e3a8a;
+}
+.project {
+    background: white;
+    border-left: 3px solid #9aace0;
+    padding: 18px;
+    margin: 20px 0;
+}
+pre {
+    background: #fcfcfc;
+    border: 1px solid #d2e0eb;
+    padding: 12px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+}
+details {
+    background: #f4f9ff;
+    border: 1px solid #e0ecf6;
+    padding: 10px;
+    margin-top: 10px;
+}
+summary {
+    color: #617099;
+    font-weight: bold;
+    cursor: pointer;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+}
+th, td {
+    border: 1px solid #b8cddd;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background: #dceeff;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    margin: 10px auto;
+}

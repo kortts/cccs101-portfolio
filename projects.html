@@ -25,101 +25,191 @@
 </nav>
 </header>
 
-<main id="main-content" class="container">
-    <section class="hero-section">
-        <h1>Projects</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+<main>
+    <h1>Computational Thinking Projects</h1>
+    <p>Flowcharts, pseudocode, and trace tables</p>
+
+    <section class="project">
+        <h2>Municipality Water Billing System</h2>
+        <p>Calculates a water bill from monthly consumption, applies tiered rates and a senior discount, then adds the flat surcharge.</p>
+        <h3>Flowchart</h3>
+        <img src="assets/images/water-billing-flowchart.webp" alt="Municipality Water Billing System flowchart">
+        <details>
+            <summary>Show pseudocode</summary>
+            <pre>ALGORITHM CalculateWaterBill
+BEGIN
+    INPUT consumption
+    INPUT is_senior
+    SET base_fee = 120.00
+
+    IF consumption <= 10 THEN
+        SET tier1_units = 0
+        SET tier2_units = 0
+        SET tier3_units = 0
+    ELSE
+        SET tier1_units = MIN(consumption - 10, 10)
+        IF consumption > 20 THEN
+            SET tier2_units = MIN(consumption - 20, 15)
+        ELSE
+            SET tier2_units = 0
+        ENDIF
+        IF consumption > 35 THEN
+            SET tier3_units = consumption - 35
+        ELSE
+            SET tier3_units = 0
+        ENDIF
+    ENDIF
+
+    SET volumetric_charge = (tier1_units * 18.50) +
+                            (tier2_units * 24.00) +
+                            (tier3_units * 32.00)
+    SET consumption_bill = base_fee + volumetric_charge
+
+    IF is_senior = TRUE THEN
+        SET consumption_bill = consumption_bill * 0.95
+    ENDIF
+
+    SET final_bill = consumption_bill + 35.00
+    DISPLAY final_bill
+END</pre>
+        </details>
+        <details>
+            <summary>Show trace table</summary>
+            <h3>Test Case A — Consumption = 8, Senior = FALSE</h3>
+            <table>
+                <tr><th>Step</th><th>Condition</th><th>Tier 1/2/3</th><th>Bill / Output</th></tr>
+                <tr><td>1</td><td>Input: 8, FALSE</td><td>—</td><td>—</td></tr>
+                <tr><td>2</td><td>8 <= 10 → TRUE</td><td>0 / 0 / 0</td><td>₱120.00</td></tr>
+                <tr><td>3</td><td>Senior? FALSE</td><td>0 / 0 / 0</td><td>No discount</td></tr>
+                <tr><td>4</td><td>Display</td><td>—</td><td>Final Bill: ₱155.00</td></tr>
+            </table>
+            <h3>Test Case B — Consumption = 28, Senior = TRUE</h3>
+            <table>
+                <tr><th>Step</th><th>Condition</th><th>Tier 1/2/3</th><th>Bill / Output</th></tr>
+                <tr><td>1</td><td>Input: 28, TRUE</td><td>—</td><td>—</td></tr>
+                <tr><td>2</td><td>28 <= 10 → FALSE</td><td>10 / 8 / 0</td><td>₱377.00 charge</td></tr>
+                <tr><td>3</td><td>Senior? TRUE</td><td>10 / 8 / 0</td><td>₱497.00 × 95% = ₱472.15</td></tr>
+                <tr><td>4</td><td>Display</td><td>—</td><td>Final Bill: ₱507.15</td></tr>
+            </table>
+            <h3>Test Case C — Consumption = 42, Senior = FALSE</h3>
+            <table>
+                <tr><th>Step</th><th>Condition</th><th>Tier 1/2/3</th><th>Bill / Output</th></tr>
+                <tr><td>1</td><td>Input: 42, FALSE</td><td>—</td><td>—</td></tr>
+                <tr><td>2</td><td>42 > 10; 42 > 20; 42 > 35</td><td>10 / 15 / 7</td><td>₱769.00 charge</td></tr>
+                <tr><td>3</td><td>Senior? FALSE</td><td>10 / 15 / 7</td><td>₱889.00</td></tr>
+                <tr><td>4</td><td>Display</td><td>—</td><td>Final Bill: ₱924.00</td></tr>
+            </table>
+        </details>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
-        <div class="cards-grid">
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
+    <section class="project">
+        <h2>CSPC Academic Standing &amp; Latin Honors Eligibility Checker</h2>
+        <p>Checks disqualification rules first, then determines the student's academic standing and possible Latin honors based on GWA.</p>
+        <h3>Flowchart</h3>
+        <img src="assets/images/Academic-standing-flowchart.webp" alt="CSPC Academic Standing and Latin Honors Eligibility Checker flowchart">
+        <details>
+            <summary>Show pseudocode</summary>
+            <pre>ALGORITHM DetermineAcademicStanding
+BEGIN
+    INPUT student_name
+    INPUT gwa
+    INPUT total_units
+    INPUT failing_count
+    INPUT has_violation
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
-END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
-        </div>
+    IF failing_count > 0 OR gwa > 3.00 THEN
+        SET standing = "DISQUALIFIED / NON-GRADUATING"
+    ELSE
+        IF has_violation = TRUE THEN
+            SET standing = "REGULAR GRADUATE (Latin Honors disqualified)"
+        ELSE
+            IF gwa >= 1.00 AND gwa <= 1.20 THEN
+                SET standing = "SUMMA CUM LAUDE"
+            ELSE IF gwa >= 1.21 AND gwa <= 1.45 THEN
+                SET standing = "MAGNA CUM LAUDE"
+            ELSE IF gwa >= 1.46 AND gwa <= 1.75 THEN
+                SET standing = "CUM LAUDE"
+            ELSE IF gwa >= 1.76 AND gwa <= 2.00 THEN
+                SET standing = "ACADEMIC DISTINCTION"
+            ELSE
+                SET standing = "REGULAR GRADUATION"
+            ENDIF
+        ENDIF
+    ENDIF
+
+    DISPLAY student_name, standing
+END</pre>
+        </details>
+        <details>
+            <summary>Show trace table</summary>
+            <table>
+                <tr><th>Scenario</th><th>GWA</th><th>Failing count</th><th>Violation</th><th>Output</th></tr>
+                <tr><td>A</td><td>1.10</td><td>0</td><td>FALSE</td><td>SUMMA CUM LAUDE</td></tr>
+                <tr><td>B</td><td>1.60</td><td>0</td><td>FALSE</td><td>CUM LAUDE</td></tr>
+                <tr><td>C</td><td>1.90</td><td>0</td><td>TRUE</td><td>REGULAR GRADUATION</td></tr>
+                <tr><td>D</td><td>3.50</td><td>1</td><td>FALSE</td><td>DISQUALIFIED</td></tr>
+            </table>
+        </details>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-    </section>
+    <section class="project">
+        <h2>Flood Alert Monitoring System</h2>
+        <p>Monitors hourly water-level readings for 12 cycles, classifies each reading, and tracks the peak, average, and critical hours.</p>
+        <h3>Flowchart</h3>
+        <img src="assets/images/Flood-alert-flowchart.webp" alt="Flood Alert Monitoring System flowchart">
+        <details>
+            <summary>Show pseudocode</summary>
+            <pre>ALGORITHM MonitorFloodAlert
+BEGIN
+    SET peak_level = 0
+    SET sum_level = 0
+    SET critical_hours = 0
+    SET previous_level = 0
 
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-        </div>
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-    </section>
+    FOR t = 1 TO 12
+        INPUT H
+        SET sum_level = sum_level + H
 
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
+        IF H > peak_level THEN
+            SET peak_level = H
+        ENDIF
+
+        IF H < 3.0 THEN
+            DISPLAY "NORMAL"
+        ELSE IF H >= 3.0 AND H < 5.0 THEN
+            SET rise_rate = H - previous_level
+            DISPLAY "ALERT", rise_rate
+        ELSE IF H >= 5.0 AND H < 7.0 THEN
+            DISPLAY "PRE-EVACUATION"
+            SOUND pulsed warning siren
+        ELSE
+            DISPLAY "CRITICAL EVACUATION"
+            TRIGGER siren
+            SEND emergency SMS
+            SET critical_hours = critical_hours + 1
+        ENDIF
+
+        SET previous_level = H
+    ENDFOR
+
+    SET average_level = sum_level / 12
+    DISPLAY peak_level, average_level, critical_hours
+END</pre>
+        </details>
+        <details>
+            <summary>Show trace table</summary>
+            <table>
+                <tr><th>Hour</th><th>Water level</th><th>Status</th><th>Rise rate</th><th>Peak</th><th>Sum</th></tr>
+                <tr><td>1</td><td>2.1</td><td>NORMAL</td><td>—</td><td>2.1</td><td>2.1</td></tr>
+                <tr><td>2</td><td>2.8</td><td>NORMAL</td><td>—</td><td>2.8</td><td>4.9</td></tr>
+                <tr><td>3</td><td>3.5</td><td>ALERT</td><td>0.7</td><td>3.5</td><td>8.4</td></tr>
+                <tr><td>4</td><td>4.2</td><td>ALERT</td><td>0.7</td><td>4.2</td><td>12.6</td></tr>
+                <tr><td>5</td><td>5.8</td><td>PRE-EVACUATION</td><td>—</td><td>5.8</td><td>18.4</td></tr>
+                <tr><td>6</td><td>7.4</td><td>CRITICAL</td><td>—</td><td>7.4</td><td>25.8</td></tr>
+            </table>
+            <p>Only the first six trace rows were visible in the supplied project images. The remaining six readings were not included.</p>
+        </details>
+    </section>
 </main>
 
 <footer class="site-footer">
