@@ -39,7 +39,7 @@ body {
     align-items: center;
     padding: 1.25rem 2rem;
     background-color: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    border: 2px solid #9baec8;
 }
 
 .logo a {
@@ -64,12 +64,12 @@ body {
 
 .nav-links a:hover,
 .nav-links a:focus {
-    color: #1e3a8a;
+    color: #425fae;
 }
 
 .nav-links a.active {
     color: #1e3a8a;
-    border-bottom: 2px solid #1e3a8a;
+    border-bottom: 2px solid #3a549a;
     padding-bottom: 0.25rem;
 }
 
@@ -119,6 +119,11 @@ body {
     flex-direction: column;
     justify-content: space-between;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: white;
+    border-left: 3px solid #9aace0;
+    padding: 18px;
+    margin: 20px 0;
+    
 }
 
 .card:hover {
@@ -492,27 +497,24 @@ main {
 h1, h2, h3 {
     color: #1e3a8a;
 }
-.project {
-    background: white;
-    border-left: 3px solid #9aace0;
-    padding: 18px;
-    margin: 20px 0;
-}
 pre {
-    background: #fcfcfc;
-    border: 1px solid #d2e0eb;
+    background: #ffffff;
+    color: #263746;
+    border: 1px solid #c9dceb;
     padding: 12px;
     overflow-x: auto;
     font-family: Consolas, monospace;
+    font-size: 14px;
 }
 details {
     background: #f4f9ff;
-    border: 1px solid #e0ecf6;
+    border: 1px solid #c9dceb;
     padding: 10px;
     margin-top: 10px;
+    color: #263746;
 }
 summary {
-    color: #617099;
+    color: #1e3a8a;
     font-weight: bold;
     cursor: pointer;
 }
