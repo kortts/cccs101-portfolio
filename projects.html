@@ -30,85 +30,6 @@
       <p>Flowcharts, pseudocode, and trace tables</p>
 
     <section class="card">
-        <h2>Municipal smart water tariff billing </h2>
-        <p>Learning Task 2, Problem Set 1:</p>
-        <h3>Flowchart</h3>
-        <img src="assets/images/Water-billing-flowchart.webp" alt="Municipality Water Billing System flowchart">
-        <details>
-            <summary>Show pseudocode</summary>
-            <pre>ALGORITHM CalculateWaterBill
-BEGIN
-    INPUT consumption
-    INPUT is_senior
-    SET base_fee = 120.00
-
-    IF consumption <= 10 THEN
-        SET tier1_units = 0
-        SET tier2_units = 0
-        SET tier3_units = 0
-    ELSE
-        SET tier1_units = MIN(consumption - 10, 10)
-        IF consumption > 20 THEN
-            SET tier2_units = MIN(consumption - 20, 15)
-        ELSE
-            SET tier2_units = 0
-        ENDIF
-        IF consumption > 35 THEN
-            SET tier3_units = consumption - 35
-        ELSE
-            SET tier3_units = 0
-        ENDIF
-    ENDIF
-
-    SET volumetric_charge = (tier1_units * 18.50) +
-                            (tier2_units * 24.00) +
-                            (tier3_units * 32.00)
-    SET consumption_bill = base_fee + volumetric_charge
-
-    IF is_senior = TRUE THEN
-        SET consumption_bill = consumption_bill * 0.95
-    ENDIF
-
-    SET final_bill = consumption_bill + 35.00
-    DISPLAY final_bill
-END</pre>
-        </details>
-        <details>
-            <summary>Show trace table</summary>
-            <h3>Test Case A — Consumption = 8, Senior = FALSE</h3>
-            <table>
-                <tr><th>Step</th><th>Condition</th><th>Tier 1/2/3</th><th>Bill / Output</th></tr>
-                <tr><td>1</td><td>Input: 8, FALSE</td><td>—</td><td>—</td></tr>
-                <tr><td>2</td><td>8 <= 10 → TRUE</td><td>0 / 0 / 0</td><td>₱120.00</td></tr>
-                <tr><td>3</td><td>Senior? FALSE</td><td>0 / 0 / 0</td><td>No discount</td></tr>
-                <tr><td>4</td><td>Display</td><td>—</td><td>Final Bill: ₱155.00</td></tr>
-            </table>
-            <h3>Test Case B — Consumption = 28, Senior = TRUE</h3>
-            <table>
-                <tr><th>Step</th><th>Condition</th><th>Tier 1/2/3</th><th>Bill / Output</th></tr>
-                <tr><td>1</td><td>Input: 28, TRUE</td><td>—</td><td>—</td></tr>
-                <tr><td>2</td><td>28 <= 10 → FALSE</td><td>10 / 8 / 0</td><td>₱377.00 charge</td></tr>
-                <tr><td>3</td><td>Senior? TRUE</td><td>10 / 8 / 0</td><td>₱497.00 × 95% = ₱472.15</td></tr>
-                <tr><td>4</td><td>Display</td><td>—</td><td>Final Bill: ₱507.15</td></tr>
-            </table>
-            <h3>Test Case C — Consumption = 42, Senior = FALSE</h3>
-            <table>
-                <tr><th>Step</th><th>Condition</th><th>Tier 1/2/3</th><th>Bill / Output</th></tr>
-                <tr><td>1</td><td>Input: 42, FALSE</td><td>—</td><td>—</td></tr>
-                <tr><td>2</td><td>42 > 10; 42 > 20; 42 > 35</td><td>10 / 15 / 7</td><td>₱769.00 charge</td></tr>
-                <tr><td>3</td><td>Senior? FALSE</td><td>10 / 15 / 7</td><td>₱889.00</td></tr>
-                <tr><td>4</td><td>Display</td><td>—</td><td>Final Bill: ₱924.00</td></tr>
-            </table>
-        </details>
-        <section class="card">
-            <p><b>What i did:</b> I separate the Municipal billing rules into sic sub-tasks, makes a flowchart, pseudocode, and a trace table that splits
-            consumptions into 10m³ base Tier 1, Tier 2, and Tier 3 brackets. Applies a senior discount, adds a flat surcharge.</p>
-            <p><b>What i learned:</b> I learned how to solve a billing problem step by step using conditions and basic calculations. 
-                I also learned how to apply discounts and calculate the bill based on different water consumption levels.</p>
-        </section>
-        </section>
-
-    <section class="card">
         <h2>CSPC Academic Standing &amp; Latin Honors Eligibility Checker</h2>
         <p>Checks disqualification rules first, then determines the student's academic standing and possible Latin honors based on GWA.</p>
         <h3>Flowchart</h3>
@@ -127,7 +48,7 @@ BEGIN
         SET standing = "DISQUALIFIED / NON-GRADUATING"
     ELSE
         IF has_violation = TRUE THEN
-            SET standing = "REGULAR GRADUATE (Latin Honors disqualified)"
+            SET standing = "REGULAR GRADUATE"
         ELSE
             IF gwa >= 1.00 AND gwa <= 1.20 THEN
                 SET standing = "SUMMA CUM LAUDE"
