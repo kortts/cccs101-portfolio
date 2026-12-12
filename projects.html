@@ -50,13 +50,13 @@ BEGIN
         IF has_violation = TRUE THEN
             SET standing = "REGULAR GRADUATE"
         ELSE
-            IF gwa >= 1.00 AND gwa &lt= 1.20 THEN
+            IF gwa >= 1.00 AND gwa &lt;= 1.20 THEN
                 SET standing = "SUMMA CUM LAUDE"
-            ELSE IF gwa >= 1.21 AND gwa &lt= 1.45 THEN
+            ELSE IF gwa >= 1.21 AND gwa &lt;= 1.45 THEN
                 SET standing = "MAGNA CUM LAUDE"
-            ELSE IF gwa >= 1.46 AND gwa &lt= 1.75 THEN
+            ELSE IF gwa >= 1.46 AND gwa &lt;= 1.75 THEN
                 SET standing = "CUM LAUDE"
-            ELSE IF gwa >= 1.76 AND gwa &lt= 2.00 THEN
+            ELSE IF gwa >= 1.76 AND gwa &lt;= 2.00 THEN
                 SET standing = "ACADEMIC DISTINCTION"
             ELSE
                 SET standing = "REGULAR GRADUATION"
@@ -107,12 +107,12 @@ BEGIN
             SET peak_level = H
         ENDIF
 
-        IF H &lt: 3.0 THEN
+        IF H &lt; 3.0 THEN
             DISPLAY "NORMAL"
-        ELSE IF H >= 3.0 AND H &lt 5.0 THEN
+        ELSE IF H >= 3.0 AND H &lt; 5.0 THEN
             SET rise_rate = H - previous_level
             DISPLAY "ALERT", rise_rate
-        ELSE IF H >= 5.0 AND H &lt 7.0 THEN
+        ELSE IF H >= 5.0 AND H &lt; 7.0 THEN
             DISPLAY "PRE-EVACUATION"
             SOUND pulsed warning siren
         ELSE
@@ -156,7 +156,7 @@ END</pre>
                 and its impact on society.</p>
 
             <article class="card">
-                <h6>History • Computer Architecture</h6>
+                <p>History • Computer Architecture</p>
             <section class="card">                
                 <h3>Von Neumann Architecture</h3>
                 <ul>
@@ -173,7 +173,7 @@ END</pre>
             </article>
 
             <article class="card">
-                <h6>History • Early Computing and Pioneers</h6>
+                <p>History • Early Computing and Pioneers</p>
               <section class="card">                
                 <h3>From the Abacus to the Analytical Engine</h3>
                 <ul>
@@ -191,7 +191,7 @@ END</pre>
             </article>
 
             <article class="card">
-                <h6>Computing • ACM/IEEE Disciplines</h6>
+                <p>Computing • ACM/IEEE Disciplines</p>
                 <section class="card">
                 <h3>Computing Disciplines</h3>
                     <ul>
