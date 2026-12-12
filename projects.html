@@ -50,13 +50,13 @@ BEGIN
         IF has_violation = TRUE THEN
             SET standing = "REGULAR GRADUATE"
         ELSE
-            IF gwa >= 1.00 AND gwa <= 1.20 THEN
+            IF gwa >= 1.00 AND gwa &lt= 1.20 THEN
                 SET standing = "SUMMA CUM LAUDE"
-            ELSE IF gwa >= 1.21 AND gwa <= 1.45 THEN
+            ELSE IF gwa >= 1.21 AND gwa &lt= 1.45 THEN
                 SET standing = "MAGNA CUM LAUDE"
-            ELSE IF gwa >= 1.46 AND gwa <= 1.75 THEN
+            ELSE IF gwa >= 1.46 AND gwa &lt= 1.75 THEN
                 SET standing = "CUM LAUDE"
-            ELSE IF gwa >= 1.76 AND gwa <= 2.00 THEN
+            ELSE IF gwa >= 1.76 AND gwa &lt= 2.00 THEN
                 SET standing = "ACADEMIC DISTINCTION"
             ELSE
                 SET standing = "REGULAR GRADUATION"
@@ -107,12 +107,12 @@ BEGIN
             SET peak_level = H
         ENDIF
 
-        IF H < 3.0 THEN
+        IF H &lt: 3.0 THEN
             DISPLAY "NORMAL"
-        ELSE IF H >= 3.0 AND H < 5.0 THEN
+        ELSE IF H >= 3.0 AND H &lt 5.0 THEN
             SET rise_rate = H - previous_level
             DISPLAY "ALERT", rise_rate
-        ELSE IF H >= 5.0 AND H < 7.0 THEN
+        ELSE IF H >= 5.0 AND H &lt 7.0 THEN
             DISPLAY "PRE-EVACUATION"
             SOUND pulsed warning siren
         ELSE
@@ -156,7 +156,7 @@ END</pre>
                 and its impact on society.</p>
 
             <article class="card">
-                <p>History • Computer Architecture</p>
+                <h6>History • Computer Architecture</h6>
             <section class="card">                
                 <h3>Von Neumann Architecture</h3>
                 <ul>
@@ -173,7 +173,7 @@ END</pre>
             </article>
 
             <article class="card">
-                <p>History • Early Computing and Pioneers</p>
+                <h6>History • Early Computing and Pioneers</h6>
               <section class="card">                
                 <h3>From the Abacus to the Analytical Engine</h3>
                 <ul>
@@ -191,7 +191,7 @@ END</pre>
             </article>
 
             <article class="card">
-                <p>Computing • ACM/IEEE Disciplines</p>
+                <h6>Computing • ACM/IEEE Disciplines</h6>
                 <section class="card">
                 <h3>Computing Disciplines</h3>
                     <ul>
@@ -233,7 +233,7 @@ END</pre>
                 <h3>Malware and Phishing Threats</h3>
                 <p class="meta"><b>Source Activity:</b> Weeks 7–8 — Malware and Social Engineering | <b>Type:</b>
                     Lesson-based summary | <b>Skills:</b> Threat recognition</p>
-                    < class="card">
+                <div class="card">
                     <ul>
                         <li>Viruses, worms, Trojans, ransomware, and spyware</li>
                         <li>A virus needs a host file and a user action, while a worm spreads on its own</li>
