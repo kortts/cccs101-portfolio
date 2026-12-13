@@ -4,6 +4,7 @@ Student: Kurt Jared Z. Macasaya
 Section: BSCS-1B
 GitHub repository: https://github.com/kortts/cccs101-portfolio
 Live site:  https://kortts.github.io/cccs101-portfolio/
+video demo: https://youtu.be/TENV6xjqW9A?feature=shared
 
 ## Pages
 
